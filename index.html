@@ -6,6 +6,15 @@
 <meta name="description" content="Tongxi (Terence) Liu — Data Analytics, Machine Learning & Multimodal AI. Personal homepage.">
 <meta name="keywords" content="Tongxi (Terence) Liu, Tongxi Liu, Terence Liu, Data Analytics, Machine Learning, Deep Learning, LLM, Multimodal, Power BI, Tableau, Spark">
 <title>Tongxi (Terence) Liu</title>
+<script>
+  // 提前应用主题，避免刷新时明亮/夜晚模式闪烁
+  (function () {
+    try {
+      var t = localStorage.getItem('tongxi-homepage-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
@@ -29,6 +38,10 @@
       <a href="#education" data-en="Education" data-zh="教育">Education</a>
       <a href="#awards" data-en="Honors" data-zh="荣誉">Honors</a>
     </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换明亮/夜晚模式" title="切换明亮/夜晚模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+    </button>
     <a href="#" class="lang-toggle" id="langToggle" title="Switch language">中文</a>
   </div>
 </nav>

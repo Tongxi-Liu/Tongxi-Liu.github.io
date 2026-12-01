@@ -158,3 +158,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   sections.forEach(function (s) { observer.observe(s); });
 })();
+
+// ============ 明亮 / 夜晚主题切换 ============
+(function () {
+  var KEY = 'tongxi-homepage-theme';
+  var toggle = document.getElementById('themeToggle');
+  if (!toggle) return;
+
+  toggle.addEventListener('click', function () {
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
