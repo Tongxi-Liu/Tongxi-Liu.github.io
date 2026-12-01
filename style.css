@@ -375,8 +375,8 @@ html[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(
     top: 0;
     left: 0;
     height: 100vh;
-    width: 50%;
-    max-width: 240px;
+    width: 55%;
+    max-width: 260px;
     background: var(--drawer-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
