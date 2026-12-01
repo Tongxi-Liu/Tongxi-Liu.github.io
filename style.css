@@ -226,7 +226,7 @@ html[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;   /* 偶数间距，避免半像素缩放导致三条线粗细不一 */
   width: 40px;
   height: 40px;
   padding: 8px;
@@ -243,14 +243,15 @@ html[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(
   display: block;
   width: 24px;
   height: 2px;
+  flex: 0 0 2px;          /* 固定高度，禁止 flex 压缩导致粗细不一 */
   background-color: var(--ink);
-  border-radius: 2px;
+  border-radius: 1px;     /* 轻微圆角，避免胶囊形在亚像素下粗细波动 */
   transition: transform 0.28s ease, opacity 0.28s ease;
 }
 /* 展开时汉堡变 X */
-.hamburger.open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .hamburger.open .bar:nth-child(2) { opacity: 0; }
-.hamburger.open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.hamburger.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* 遮罩 */
 .menu-overlay {
