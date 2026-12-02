@@ -25,6 +25,20 @@
     applyLang(lang === 'zh' ? 'en' : 'zh');
   });
 
+  // 动态计算"最后更新"日期（取 HTML 文件最后修改时间，精确到天）
+  (function () {
+    var el = document.getElementById('lastUpdated');
+    if (!el) return;
+    var d = new Date(document.lastModified);
+    if (isNaN(d.getTime())) d = new Date(); // 解析失败回退到当前时间
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    el.setAttribute('data-en', 'Last updated: ' + months[d.getMonth()] + ' ' + day + ', ' + y);
+    el.setAttribute('data-zh', '最后更新：' + y + ' 年 ' + m + ' 月 ' + day + ' 日');
+  })();
+
   applyLang(lang);
 })();
 
