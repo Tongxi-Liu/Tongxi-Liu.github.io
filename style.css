@@ -137,7 +137,7 @@ em { font-style: italic; }
   gap: 18px;
   align-items: center;
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;  /* 导航链接左对齐 */
 }
 
 .layout-menu a {
