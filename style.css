@@ -102,6 +102,12 @@ em { font-style: italic; }
   max-width: 860px;
   margin: 0 auto;
   padding: 20px 24px 60px 24px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+/* 语言切换时的淡出状态（配合 JS 实现丝滑过渡） */
+.layout-content.lang-fade {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 /* ============ 顶部导航：毛玻璃 ============ */

@@ -20,9 +20,29 @@
     document.documentElement.lang = (l === 'zh') ? 'zh-CN' : 'en';
   }
 
+  var content = document.querySelector('.layout-content');
+  var switching = false;
+
   document.getElementById('langToggle').addEventListener('click', function (e) {
     e.preventDefault();
-    applyLang(lang === 'zh' ? 'en' : 'zh');
+    if (switching) return;                    // 防止快速连点导致状态错乱
+    var target = lang === 'zh' ? 'en' : 'zh';
+
+    // 无内容容器或禁用动画时，直接切换
+    if (!content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyLang(target);
+      return;
+    }
+
+    switching = true;
+    content.classList.add('lang-fade');       // 1) 淡出
+
+    setTimeout(function () {
+      applyLang(target);                      // 2) 切换文字（此时内容已隐藏）
+      void content.offsetHeight;              // 强制重排，确保淡出状态被提交
+      content.classList.remove('lang-fade');  // 3) 淡入
+      switching = false;
+    }, 180);
   });
 
   // 动态计算"最后更新"日期（取 HTML 文件最后修改时间，精确到天）
