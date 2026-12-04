@@ -3,6 +3,20 @@
   var KEY = 'tongxi-homepage-lang';
   var lang = localStorage.getItem(KEY) || 'en';
 
+  var content = document.querySelector('.layout-content');
+  var toggle = document.getElementById('langToggle');
+  var label = toggle ? toggle.querySelector('.lang-label') : null;
+  var switching = false;
+
+  function buttonText(l) {
+    return (l === 'zh') ? 'EN' : '中文';
+  }
+
+  function setButtonText(l) {
+    if (label) label.textContent = buttonText(l);
+    else if (toggle) toggle.textContent = buttonText(l);
+  }
+
   function applyLang(l) {
     lang = l;
     localStorage.setItem(KEY, l);
@@ -13,34 +27,31 @@
         if (text !== null) el.innerHTML = text;
       }
     });
-    // 切换按钮文字
-    var toggle = document.getElementById('langToggle');
-    if (toggle) toggle.textContent = (l === 'zh') ? 'EN' : '中文';
+    setButtonText(l);                          // 切换按钮文字
     // 更新 html lang
     document.documentElement.lang = (l === 'zh') ? 'zh-CN' : 'en';
   }
 
-  var content = document.querySelector('.layout-content');
-  var switching = false;
-
-  document.getElementById('langToggle').addEventListener('click', function (e) {
+  toggle.addEventListener('click', function (e) {
     e.preventDefault();
     if (switching) return;                    // 防止快速连点导致状态错乱
     var target = lang === 'zh' ? 'en' : 'zh';
 
-    // 无内容容器或禁用动画时，直接切换
-    if (!content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // 无动画条件：缺少元素或系统偏好减少动态效果，直接切换
+    if (!content || !label || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applyLang(target);
       return;
     }
 
     switching = true;
-    content.classList.add('lang-fade');       // 1) 淡出
+    content.classList.add('lang-fade');       // 1) 内容区淡出
+    toggle.classList.add('switching');        // 1) 按钮文字淡出（上滑）
 
     setTimeout(function () {
-      applyLang(target);                      // 2) 切换文字（此时内容已隐藏）
-      void content.offsetHeight;              // 强制重排，确保淡出状态被提交
-      content.classList.remove('lang-fade');  // 3) 淡入
+      applyLang(target);                      // 2) 切换文字（此时均处于隐藏状态）
+      void label.offsetHeight;                // 强制重排，提交淡出状态
+      content.classList.remove('lang-fade');  // 3) 内容区淡入
+      toggle.classList.remove('switching');   // 3) 按钮文字滑回原位
       switching = false;
     }, 180);
   });

@@ -225,9 +225,21 @@ html[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: rotate(
   white-space: nowrap;
   background: transparent;
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;       /* 裁剪文字淡出/滑动，避免溢出圆角按钮 */
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 .lang-toggle:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+.lang-toggle:active { transform: scale(0.94); }  /* 按压反馈 */
+
+/* 按钮内文字：切换时淡出 + 上滑 */
+.lang-toggle .lang-label {
+  display: inline-block;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.lang-toggle.switching .lang-label {
+  opacity: 0;
+  transform: translateY(-6px);
+}
 
 /* 汉堡按钮（默认隐藏，移动端显示） */
 .hamburger {
