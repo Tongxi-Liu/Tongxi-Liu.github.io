@@ -55,7 +55,6 @@
 | 工作经历（时间线） | `#experience` 区块 `.timeline` |
 | 教育背景（时间线） | `#education` 区块 `.timeline` |
 | 技能列表 | `#skills` 区块 |
-| 荣誉奖项 | `#awards` 区块 |
 | 爱好 | `#hobbies` 区块 |
 
 ---
