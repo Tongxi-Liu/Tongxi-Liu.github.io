@@ -7,12 +7,14 @@
 <meta name="keywords" content="Tongxi (Terence) Liu, Tongxi Liu, Terence Liu, Data Analytics, Machine Learning, Deep Learning, LLM, Multimodal, Power BI, Tableau, Spark">
 <title>Tongxi (Terence) Liu</title>
 <script>
-  // 提前应用主题，避免刷新时明亮/夜晚模式闪烁
+  // 提前应用主题，避免刷新时明亮/夜晚模式闪烁；首次访问默认深色
   (function () {
     try {
-      var t = localStorage.getItem('tongxi-homepage-theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
+      var t = localStorage.getItem('tongxi-homepage-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
   })();
 </script>
 <link rel="stylesheet" href="style.css">
@@ -33,7 +35,6 @@
       <a href="#bio" data-en="Bio" data-zh="简介">Bio</a>
       <a href="#news" data-en="News" data-zh="动态">News</a>
       <a href="#publications" data-en="Publications" data-zh="论文">Publications</a>
-      <a href="#projects" data-en="Projects" data-zh="项目">Projects</a>
       <a href="#experience" data-en="Experience" data-zh="经历">Experience</a>
       <a href="#education" data-en="Education" data-zh="教育">Education</a>
       <a href="#awards" data-en="Honors" data-zh="荣誉">Honors</a>
@@ -50,36 +51,34 @@
 
 <div class="layout-content">
 
-  <!-- ============ Header ============ -->
-  <table class="header-table">
-    <tbody>
-      <tr>
-        <td class="header-info">
-          <div class="toptitle">
-            <h1><span data-en="Tongxi (Terence) Liu" data-zh="刘曈晞">Tongxi (Terence) Liu</span></h1>
-          </div>
-          <p class="affil">
-            <span data-en="Data Analytics & Machine Learning Practitioner" data-zh="数据分析与机器学习从业者"></span><br>
-            <span data-en="Hefei, Anhui Province, China" data-zh="中国·安徽·合肥"></span><br>
-            <span class="contact">
-              Email: <a href="mailto:terence.liutx@gmail.com">terence.liutx@gmail.com</a>
-              &nbsp;|&nbsp; <a href="mailto:kaneltx@bu.edu">kaneltx@bu.edu</a>
-            </span>
-          </p>
-          <div class="social-icons">
-            <a href="https://www.linkedin.com/in/tongxi-liu-19b533243/" target="_blank" title="LinkedIn" aria-label="LinkedIn">
-              <svg viewBox="0 0 16 16" width="24" height="24"><path fill="currentColor" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.031.678 0 7.225 0 7.225h2.4z"/></svg>
-            </a>
-          </div>
-        </td>
-        <td class="header-photo">
-          <img class="img-circle" src="assets/avatar.jpg" alt="Tongxi Liu" width="200">
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- ============ 左侧栏：个人信息（大屏固定可见） ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="header-photo">
+        <img class="img-circle" src="assets/avatar.jpg" alt="Tongxi Liu" width="200">
+      </div>
+      <div class="toptitle">
+        <h1><span data-en="Tongxi (Terence) Liu" data-zh="刘曈晞">Tongxi (Terence) Liu</span></h1>
+      </div>
+      <p class="affil">
+        <span data-en="Data Analytics & Machine Learning Practitioner" data-zh="数据分析与机器学习从业者"></span><br>
+        <span data-en="Hefei, Anhui Province, China" data-zh="中国·安徽·合肥"></span>
+      </p>
+      <p class="contact">
+        <span class="contact-label" data-en="Email" data-zh="邮箱"></span><br>
+        <a href="mailto:terence.liutx@gmail.com">terence.liutx@gmail.com</a><br>
+        <a href="mailto:kaneltx@bu.edu">kaneltx@bu.edu</a>
+      </p>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/tongxi-liu-19b533243/" target="_blank" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 16 16" width="22" height="22"><path fill="currentColor" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.031.678 0 7.225 0 7.225h2.4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
 
-  <br>
+  <!-- ============ 右侧内容流 ============ -->
+  <div class="main">
 
   <!-- ============ Bio ============ -->
   <div id="bio">
@@ -146,94 +145,14 @@
 
   <br>
 
-  <!-- ============ Research & Projects ============ -->
-  <div id="projects">
-    <h2 data-en="Research & Projects" data-zh="研究与项目">Research &amp; Projects</h2>
-
-    <!-- Research -->
-    <div class="proj">
-      <p class="proj-title">
-        <b data-en="Multimodal Learning for Monocular Depth Estimation and 3D Scene Understanding"
-           data-zh="多模态学习用于单目深度估计与 3D 场景理解"></b><br>
-        <span class="proj-meta" data-en="Independent Research Project | 01/2026 – Present"
-              data-zh="独立研究项目 | 2026.01 – 至今"></span>
-      </p>
-      <ul>
-        <li data-en="Examined key challenges in monocular depth estimation and 3D scene understanding, including scale ambiguity and the limited coordination between geometric reconstruction and semantic interpretation."
-            data-zh="研究了单目深度估计与 3D 场景理解中的关键挑战，包括尺度歧义，以及几何重建与语义理解之间协调不足的问题。"></li>
-        <li data-en="Explored a multimodal framework integrating Vision Transformer (ViT) image features with text-based semantic priors through cross-attention to incorporate high-level scene context into visual perception."
-            data-zh="探索了一种多模态框架，通过交叉注意力将 Vision Transformer（ViT）图像特征与基于文本的语义先验融合，将高层场景上下文引入视觉感知。"></li>
-        <li data-en="Investigated approaches to scale-constrained depth estimation and geometry-semantic scene reconstruction, combining sparse depth correction, camera-intrinsic-based 3D back-projection, and semantic labeling."
-            data-zh="研究了尺度约束的深度估计与几何-语义场景重建方法，结合稀疏深度校正、基于相机内参的 3D 反投影与语义标注。"></li>
-        <li data-en="Reviewed cross-task optimization strategies involving joint depth, reconstruction, semantic, and scale-consistency losses, as well as dynamic weighting and evaluation through baseline comparisons and ablation studies."
-            data-zh="梳理了涉及深度、重建、语义与尺度一致性联合损失的跨任务优化策略，以及动态加权与基于基线对比和消融实验的评估方法。"></li>
-      </ul>
-    </div>
-
-    <!-- Project 1 -->
-    <div class="proj">
-      <p class="proj-title">
-        <b data-en="Prediction of Car Accident Severity in the United States: Big Data Analysis using Spark"
-           data-zh="美国车祸严重性预测：基于 Spark 的大数据分析"></b><br>
-        <span class="proj-meta" data-en="Supervised by Prof. Farshid Alizadeh-Shabdiz, Boston University | 09/2023 – 12/2023"
-              data-zh="指导：波士顿大学 Farshid Alizadeh-Shabdiz 副教授 | 2023.09 – 2023.12"></span>
-      </p>
-      <ul>
-        <li data-en="Processed 70M+ accident records using Spark and engineered 40+ predictive features based on weather, geography, and traffic conditions."
-            data-zh="使用 Spark 处理 7000 万+ 车祸记录，基于天气、地理与交通状况构建了 40 多个预测特征。"></li>
-        <li data-en="Designed a data warehouse to support scalable data access and improve query efficiency."
-            data-zh="设计数据仓库以支持可扩展的数据访问并提升查询效率。"></li>
-        <li data-en="Trained and evaluated six machine learning models; the Random Forest model achieved 83% accuracy, outperforming SVM, Gradient Boosting, Decision Tree, Logistic Regression, and Neural Network models."
-            data-zh="训练并评估了六种机器学习模型；随机森林模型达到 83% 准确率，优于 SVM、梯度提升、决策树、逻辑回归与神经网络模型。"></li>
-      </ul>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="proj">
-      <p class="proj-title">
-        <b data-en="Data Warehouse Design for U.S. Car Accidents and Zero-Emission Vehicles"
-           data-zh="美国车祸与零排放车辆数据仓库设计"></b><br>
-        <span class="proj-meta" data-en="Supervised by Jack Polnar, Boston University | 09/2023 – 12/2023"
-              data-zh="指导：波士顿大学 Jack Polnar | 2023.09 – 2023.12"></span>
-      </p>
-      <ul>
-        <li data-en="Designed a constellation-schema data warehouse integrating 2016–2023 U.S. accident records and California zero-emission vehicle (ZEV) data."
-            data-zh="设计了星座模式的数据仓库，整合 2016–2023 年美国车祸记录与加州零排放车辆（ZEV）数据。"></li>
-        <li data-en="Implemented storage optimization and indexing strategies using Python, Spark, and SQL."
-            data-zh="使用 Python、Spark 与 SQL 实现了存储优化与索引策略。"></li>
-        <li data-en="Built Tableau dashboards to visualize accident distribution and analyze ZEV growth trends across California."
-            data-zh="构建 Tableau 仪表盘，可视化车祸分布并分析加州零排放车辆的增长趋势。"></li>
-      </ul>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="proj">
-      <p class="proj-title">
-        <b data-en="Churn Prediction of Football Players — Data Mining Practice using Python, Spark, and R"
-           data-zh="足球运动员流失预测——基于 Python、Spark 与 R 的数据挖掘实践"></b><br>
-        <span class="proj-meta" data-en="Supervised by Prof. Jae Young Lee, Boston University | 01/2023 – 11/2023"
-              data-zh="指导：波士顿大学 Jae Young Lee 助理教授 | 2023.01 – 2023.11"></span>
-      </p>
-      <ul>
-        <li data-en="Preprocessed large-scale European football datasets, resolving missing values and outliers, and applying five feature-selection methods (PCA, Information Gain, CFS, etc.)."
-            data-zh="预处理大规模欧洲足球数据集，处理缺失值与异常值，并应用五种特征选择方法（PCA、信息增益、CFS 等）。"></li>
-        <li data-en="Built and trained Neural Network and SVM models on Spark, AWS, and Google Cloud Platform."
-            data-zh="在 Spark、AWS 与 Google Cloud Platform 上构建并训练神经网络与 SVM 模型。"></li>
-        <li data-en="The Random Forest model achieved 76% accuracy, the highest among five ML algorithms evaluated."
-            data-zh="随机森林模型达到 76% 准确率，在所评估的五种机器学习算法中最高。"></li>
-      </ul>
-    </div>
-  </div>
-
-  <br>
-
   <!-- ============ Experience ============ -->
   <div id="experience">
     <h2 data-en="Professional Experience" data-zh="工作经历">Professional Experience</h2>
 
-    <table class="exp-table">
-      <tr>
-        <td class="exp-info">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-body">
           <p class="exp-company"><b>Volkswagen (Anhui) Automotive Company Limited</b></p>
           <p class="exp-role" data-en="Claims Business & Market Support, Technical Service Department | 04/2024 – Present"
              data-zh="技术服务部 · 索赔业务与市场支持 | 2024.04 – 至今"></p>
@@ -249,11 +168,12 @@
             <li data-en="Managed end-to-end claims operations, including claim assessment, dealer support and training, warranty parts management, and Volkswagen Group claims system configuration and maintenance."
                 data-zh="负责车辆售后索赔全流程处理，包括索赔鉴定、经销商支持与培训、索赔件管理，以及大众集团索赔系统的配置与维护。"></li>
           </ul>
-        </td>
-      </tr>
+        </div>
+      </div>
 
-      <tr>
-        <td class="exp-info">
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-body">
           <p class="exp-company"><b>Amazon China</b></p>
           <p class="exp-role" data-en="Business Analytics Department Intern | 08/2019 – 12/2019"
              data-zh="商业分析部门实习生 | 2019.08 – 2019.12"></p>
@@ -263,9 +183,9 @@
             <li data-en="Built a Tableau-based warehouse mapping dashboard to visualize storage conditions across regional warehouses, enabling data-driven optimization by cross-functional teams."
                 data-zh="构建基于 Tableau 的仓储分布仪表盘，可视化各区域仓库的存储状况，助力跨部门团队进行数据驱动的优化。"></li>
           </ul>
-        </td>
-      </tr>
-    </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <br>
@@ -273,30 +193,32 @@
   <!-- ============ Education ============ -->
   <div id="education">
     <h2 data-en="Education" data-zh="教育经历">Education</h2>
-    <table class="edu-table">
-      <tr>
-        <td class="edu-info">
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-body">
           <p class="edu-school"><b data-en="Boston University" data-zh="波士顿大学">Boston University</b> <span class="edu-loc" data-en="(USA)" data-zh="（美国）">(USA)</span></p>
           <p class="edu-degree" data-en="Master of Science, Applied Data Analytics | GPA: 3.68/4.0 (top 10%)"
              data-zh="理学硕士 · 应用数据分析 | GPA: 3.68/4.0（前 10%）"></p>
           <p class="edu-date">09/2022 – 01/2024</p>
           <p class="edu-detail" data-en="Core coursework: Analysis of Algorithms, Foundations of Machine Learning, Data Mining, Big Data Analysis, Data Science with Python, Web Mining and Graph Analytics, Designing and Implementing a Data Warehouse."
              data-zh="核心课程：算法分析、机器学习基础、数据挖掘、大数据分析、Python 数据科学、网络挖掘与图分析、数据仓库设计与实现。"></p>
-        </td>
-        <td class="edu-date-col">09/2022 – 01/2024</td>
-      </tr>
-      <tr>
-        <td class="edu-info">
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-body">
           <p class="edu-school"><b data-en="Hubei University of Economics" data-zh="湖北经济学院">Hubei University of Economics</b> <span class="edu-loc" data-en="(China)" data-zh="（中国）">(China)</span></p>
           <p class="edu-degree" data-en="Bachelor of Management, Information Management and Information System | GPA: 3.8/4.0 (top 1)"
              data-zh="管理学学士 · 信息管理与信息系统（中美合作）| GPA: 3.8/4.0（前 1%）"></p>
           <p class="edu-date">09/2017 – 06/2021</p>
           <p class="edu-detail" data-en="Joint teaching program with Auburn University at Montgomery. Awarded Excellent Undergraduate Thesis."
              data-zh="与蒙哥马利奥本大学联合培养项目。获优秀本科毕业论文。"></p>
-        </td>
-        <td class="edu-date-col">09/2017 – 06/2021</td>
-      </tr>
-    </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <br>
@@ -350,7 +272,9 @@
     </p>
   </div>
 
-</div>
+  </div><!-- /.main -->
+
+</div><!-- /.layout-content -->
 
 <!-- 返回顶部 -->
 <button onclick="topFunction()" id="myBtn" title="Go to top" data-en="Top" data-zh="顶部">Top</button>
