@@ -20,9 +20,9 @@
 
 | 文件 | 作用 | 修改注意 |
 |------|------|---------|
-| `index.html` | **全部页面内容** | 见第 3 节「内容修改规则」 |
-| `style.css` | 颜色、字体、间距、响应式布局 | 仅改样式 |
-| `script.js` | 语言切换、汉堡菜单、返回顶部、版权年份 | 谨慎修改 |
+| `index.html` | **全部页面内容**（左侧栏个人信息 + 右侧内容流） | 见第 3 节「内容修改规则」 |
+| `style.css` | 颜色、字体、间距、两栏布局、时间线、响应式 | 仅改样式 |
+| `script.js` | 语言切换、主题切换、汉堡菜单、返回顶部、版权年份 | 谨慎修改 |
 | `assets/` | 头像等静态资源 | 替换照片放这里 |
 | `AGENTS.md` | 本规范文件 | 变更需遵守版本规则 |
 | `CHANGELOG.md` | 版本变更记录 | **每次改动必须同步更新** |
@@ -45,17 +45,18 @@
 
 | 想改的内容 | `index.html` 位置 |
 |-----------|-------------------|
-| 姓名 / 中文名 | Header 区块（`<h1>`） |
-| 邮箱 / GitHub / LinkedIn | Header 区块 `social-icons` |
+| 姓名 / 中文名 | 左侧栏 `aside.sidebar` 区块（`<h1>`） |
+| 邮箱 / LinkedIn | 左侧栏 `aside.sidebar` 区块 `social-icons` |
+| 头像照片 | 左侧栏 `aside.sidebar` 区块 `.header-photo` |
 | 一句话自我介绍（Bio） | `#bio` 区块 |
 | 研究兴趣 / 博士申请说明 | `#bio` 区块 |
 | News 动态 | `#news` 区块 |
 | 论文发表 | `#publications` 区块 |
-| 项目经历 | `#projects` 区块 |
-| 工作经历 | `#experience` 区块 |
-| 教育背景 | `#education` 区块 |
+| 工作经历（时间线） | `#experience` 区块 `.timeline` |
+| 教育背景（时间线） | `#education` 区块 `.timeline` |
 | 技能列表 | `#skills` 区块 |
 | 荣誉奖项 | `#awards` 区块 |
+| 爱好 | `#hobbies` 区块 |
 
 ---
 
@@ -70,21 +71,23 @@
       data-zh="中文动态内容。"></td></tr>
 ```
 
-### 5.2 加一个项目
+### 5.2 加一段经历（工作 / 教育，时间线）
 
-在 `#projects` 区块复制一个 `.proj` 块，改标题、时间和要点：
+在 `#experience` 或 `#education` 的 `.timeline` 容器内复制一个 `.timeline-item` 块：
 ```html
-<div class="proj">
-  <p class="proj-title">
-    <b data-en="Project Title" data-zh="项目标题"></b><br>
-    <span class="proj-meta" data-en="Role | MM/YYYY – MM/YYYY"
-          data-zh="角色 | 年月 – 年月"></span>
-  </p>
-  <ul>
-    <li data-en="Bullet point in English." data-zh="中文要点。"></li>
-  </ul>
+<div class="timeline-item">
+  <div class="timeline-node"></div>
+  <div class="timeline-body">
+    <p class="exp-company"><b data-en="Company / School" data-zh="公司 / 学校"></b></p>
+    <p class="exp-role" data-en="Role | MM/YYYY – MM/YYYY"
+       data-zh="角色 | 年月 – 年月"></p>
+    <ul>
+      <li data-en="Bullet point in English." data-zh="中文要点。"></li>
+    </ul>
+  </div>
 </div>
 ```
+> 注意：时间线按时间倒序排列（最新的在上），新增时请插入到 `.timeline` 顶部。
 
 ### 5.3 改板块标题（Bio / News 这一级）
 
